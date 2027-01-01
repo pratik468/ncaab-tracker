@@ -35,15 +35,16 @@ summary{cursor:pointer;color:var(--accent);font-size:13px}
 footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px;max-width:900px}
 .section{grid-column:1/-1;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 -4px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.tile{background:#1c1f26;border:1px solid #262b36;border-radius:10px;padding:8px;text-align:center}.tile-lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.tile-val{font-size:17px;font-weight:700;margin-top:2px}
-.tile.flash-under{border-color:#d4e157;animation:flashUnder 1s ease-in-out infinite alternate}
-.tile.flash-under .tile-val{color:#d4e157;text-shadow:0 0 6px #d4e157}
-.tile.flash-over{border-color:#ffc0d9;animation:flashOver 1s ease-in-out infinite alternate}
-.tile.flash-over .tile-val{color:#ffc0d9;text-shadow:0 0 6px #ffc0d9}
-@keyframes flashUnder{from{box-shadow:0 0 2px #d4e157;background:#1c1f26}to{box-shadow:0 0 12px #d4e157;background:rgba(212,225,87,.12)}}
-@keyframes flashOver{from{box-shadow:0 0 2px #ffc0d9;background:#1c1f26}to{box-shadow:0 0 12px #ffc0d9;background:rgba(255,192,217,.12)}}
-.tile.flash-under-strong{border-color:#39ff14;animation:flashUnderStrong 1s ease-in-out infinite alternate}
-.tile.flash-under-strong .tile-val{color:#39ff14;text-shadow:0 0 10px #39ff14}
-.tile.flash-over-strong{border-color:#ff2d95;animation:flashOverStrong 1s ease-in-out infinite alternate}
-.tile.flash-over-strong .tile-val{color:#ff2d95;text-shadow:0 0 10px #ff2d95}
-@keyframes flashUnderStrong{from{box-shadow:0 0 2px #39ff14;background:#1c1f26}to{box-shadow:0 0 20px #39ff14;background:rgba(57,255,20,.20)}}
-@keyframes flashOverStrong{from{box-shadow:0 0 2px #ff2d95;background:#1c1f26}to{box-shadow:0 0 20px #ff2d95;background:rgba(255,45,149,.20)}}
+.tile.flash-under{border-color:#a5d6a7;animation:flashUnder 1s ease-in-out infinite alternate}
+.tile.flash-under .tile-val{color:#a5d6a7;text-shadow:0 0 6px #a5d6a7}
+.tile.flash-over{border-color:#ef9a9a;animation:flashOver 1s ease-in-out infinite alternate}
+.tile.flash-over .tile-val{color:#ef9a9a;text-shadow:0 0 6px #ef9a9a}
+@keyframes flashUnder{from{box-shadow:0 0 2px #a5d6a7;background:#1c1f26}to{box-shadow:0 0 12px #a5d6a7;background:rgba(165,214,167,.12)}}
+@keyframes flashOver{from{box-shadow:0 0 2px #ef9a9a;background:#1c1f26}to{box-shadow:0 0 12px #ef9a9a;background:rgba(239,154,154,.12)}}
+.tile.flash-under-strong{border-color:#ff1744;animation:flashUnderStrong 1s ease-in-out infinite alternate}
+.tile.flash-under-strong .tile-val{color:#ff1744;text-shadow:0 0 10px #ff1744}
+.tile.flash-over-strong{border-color:#00e676;animation:flashOverStrong 1s ease-in-out infinite alternate}
+.tile.flash-over-strong .tile-val{color:#00e676;text-shadow:0 0 10px #00e676}
+@keyframes flashUnderStrong{from{box-shadow:0 0 2px #ff1744;background:#1c1f26}to{box-shadow:0 0 20px #ff1744;background:rgba(255,23,68,.20)}}
+@keyframes flashOverStrong{from{box-shadow:0 0 2px #00e676;background:#1c1f26}to{box-shadow:0 0 20px #00e676;background:rgba(0,230,118,.20)}}
+.tile-sub{font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin-top:2px}
