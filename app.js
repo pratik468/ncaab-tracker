@@ -260,7 +260,7 @@ if (typeof document !== 'undefined') {
       let starDirty = false;
       for (const g of games) if (g.completed && stars.has(g.id)) { stars.delete(g.id); starDirty = true; }
       if (starDirty) store.set('trackerStars', [...stars]);
-      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v6 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
+      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v7 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
         (isToday() && !paused ? ' · auto-refresh 5s' : '');
       render();
     } catch (e) {
@@ -315,7 +315,7 @@ if (typeof document !== 'undefined') {
     return '<div class="tile' + (extra ? ' ' + extra : '') + '"><div class="tile-lbl">' + label + '</div><div class="tile-val' + cls + '">' + value + '</div></div>';
   }
   // trending: projection vs live total (fallback pregame). Under = neon, over = pink.
-  function trendClass(edge) { return edge == null || edge === 0 ? '' : edge < 0 ? 'flash-under' : 'flash-over'; }
+  function trendClass(edge) { if (edge == null || edge === 0) return ''; if (edge < -9) return 'flash-under-strong'; if (edge > 9) return 'flash-over-strong'; return edge < 0 ? 'flash-under' : 'flash-over'; }
   function edgeCell(v) {
     if (v == null) return '<td>—</td>';
     return '<td class="' + (v >= 0 ? 'pos' : 'neg') + '">' + sgn(v) + '</td>';

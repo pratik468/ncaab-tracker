@@ -41,3 +41,9 @@ footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px;max-wid
 .tile.flash-over .tile-val{color:#ff2d95;text-shadow:0 0 8px #ff2d95}
 @keyframes flashUnder{from{box-shadow:0 0 2px #39ff14;background:#1c1f26}to{box-shadow:0 0 16px #39ff14;background:rgba(57,255,20,.14)}}
 @keyframes flashOver{from{box-shadow:0 0 2px #ff2d95;background:#1c1f26}to{box-shadow:0 0 16px #ff2d95;background:rgba(255,45,149,.14)}}
+.tile.flash-under-strong{border-color:#ffff99;animation:flashUnderStrong 1s ease-in-out infinite alternate}
+.tile.flash-under-strong .tile-val{color:#ffff99;text-shadow:0 0 8px #ffff99}
+.tile.flash-over-strong{border-color:#add8e6;animation:flashOverStrong 1s ease-in-out infinite alternate}
+.tile.flash-over-strong .tile-val{color:#add8e6;text-shadow:0 0 8px #add8e6}
+@keyframes flashUnderStrong{from{box-shadow:0 0 2px #ffff99;background:#1c1f26}to{box-shadow:0 0 18px #ffff99;background:rgba(255,255,153,.16)}}
+@keyframes flashOverStrong{from{box-shadow:0 0 2px #add8e6;background:#1c1f26}to{box-shadow:0 0 18px #add8e6;background:rgba(173,216,230,.16)}}
