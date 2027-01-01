@@ -7,11 +7,13 @@
    per your proxy) — see README for a free Cloudflare Worker snippet. */
 const PROXY_PREFIX = ''; // e.g. 'https://your-worker.workers.dev/?url='
 const API = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
+const CORE_API = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball';
 const REFRESH_MS = 5000;
 const LEAGUE_PACE = 68;
 
 function apiUrl(path) {
-  const url = API + path + (path.includes('?') ? '&' : '?') + '_=' + Date.now(); // cache-bust: ESPN CDN caches odds up to 15 min
+  const base = path.startsWith('http') ? path : API + path;
+  const url = base + (base.includes('?') ? '&' : '?') + '_=' + Date.now(); // cache-bust: ESPN CDN caches odds up to 15 min
   return PROXY_PREFIX ? PROXY_PREFIX + encodeURIComponent(url) : url;
 }
 async function fetchJson(path) {
@@ -178,8 +180,22 @@ function parseSummary(data, homeId, awayId) {
   return out;
 }
 
+/* Core odds feed: items include 'DraftKings' (pregame/close) and
+   'DraftKings - Live Odds' (in-play). The summary pickcenter only carries
+   the pregame entry, so live lines must come from here. */
+function parseCoreOdds(data) {
+  const out = { pre: null, live: null };
+  for (const o of (data && data.items) || []) {
+    const parsed = parseOddsEntry(o);
+    if (!parsed) continue;
+    if (/live/i.test(parsed.provider)) out.live = parsed;
+    else if (!out.pre) out.pre = parsed;
+  }
+  return out;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { possessions, gameMinutes, classifyPlay, recentWindow, projectTotal, projectMargin, isStale, parseScoreboard, parseSummary, parseBoxTeam };
+  module.exports = { possessions, gameMinutes, classifyPlay, recentWindow, projectTotal, projectMargin, isStale, parseScoreboard, parseSummary, parseBoxTeam, parseCoreOdds };
 }
 
 /* ---------- browser app ---------- */
@@ -231,6 +247,14 @@ if (typeof document !== 'undefined') {
       await Promise.all(need.map(async g => {
         try { summaries[g.id] = parseSummary(await fetchJson('/summary?event=' + g.id), g.home.id, g.away.id); }
         catch (e) { /* keep previous summary */ }
+        if (g.state === 'in') {
+          try {
+            const core = parseCoreOdds(await fetchJson(CORE_API + '/events/' + g.id + '/competitions/' + g.id + '/odds'));
+            summaries[g.id] = summaries[g.id] || { box: {}, plays: [], pre: null, live: null };
+            if (core.live) summaries[g.id].live = core.live;
+            if (core.pre && !summaries[g.id].pre) summaries[g.id].pre = core.pre;
+          } catch (e) { /* live line unavailable this refresh */ }
+        }
       }));
       // auto-unstar finished games
       let starDirty = false;
