@@ -260,7 +260,7 @@ if (typeof document !== 'undefined') {
       let starDirty = false;
       for (const g of games) if (g.completed && stars.has(g.id)) { stars.delete(g.id); starDirty = true; }
       if (starDirty) store.set('trackerStars', [...stars]);
-      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v9 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
+      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v10 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
         (isToday() && !paused ? ' · auto-refresh 5s' : '');
       render();
     } catch (e) {
@@ -388,6 +388,7 @@ if (typeof document !== 'undefined') {
         (a.staleTotal || a.staleSpread ? '<div class="meta stale">Live ' + (a.staleTotal ? 'total' : 'spread') +
           ' looks frozen on the pregame number — vs-live comparison hidden until it moves.</div>' : '') +
         '<div class="tiles">' +
+        tile('Live pace', fmt(a.pace)) + tile('League avg pace', String(LEAGUE_PACE)) + tile('Pace vs league', sgn(a.pace == null ? null : a.pace - LEAGUE_PACE), a.pace == null ? null : a.pace - LEAGUE_PACE) +
         tile(g.completed ? 'Final total' : 'Projected total', fmt(a.projTotal), null, g.completed ? '' : trendClass(a.edgeTotalLive != null ? a.edgeTotalLive : a.edgeTotalPre)) + tile('Vs pregame', sgn(a.edgeTotalPre), a.edgeTotalPre) + tile('Vs live line', sgn(a.edgeTotalLive), a.edgeTotalLive) +
         tile('Projected margin', sgn(a.projMargin)) + tile('Spread vs pre', sgn(a.edgeSpreadPre), a.edgeSpreadPre) + tile('Spread vs live', sgn(a.edgeSpreadLive), a.edgeSpreadLive) +
         '</div>' +
