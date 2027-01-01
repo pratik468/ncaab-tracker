@@ -260,7 +260,7 @@ if (typeof document !== 'undefined') {
       let starDirty = false;
       for (const g of games) if (g.completed && stars.has(g.id)) { stars.delete(g.id); starDirty = true; }
       if (starDirty) store.set('trackerStars', [...stars]);
-      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v4 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
+      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v5 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
         (isToday() && !paused ? ' · auto-refresh 5s' : '');
       render();
     } catch (e) {
@@ -320,18 +320,27 @@ if (typeof document !== 'undefined') {
   }
   function recentRows(g, a) {
     if (!a.recent3) return '';
-    const row = (label, r) => {
-      if (!r) return '';
+    const calc = r => {
       const projT = a.curTotal + (r.windowMin > 0 ? r.pts / r.windowMin : 0) * a.mins.remaining * 0.6 +
         (a.pre && a.pre.total ? a.pre.total / 40 : 3.6) * a.mins.remaining * 0.4;
       const projM = a.curMargin + (r.windowMin > 0 ? r.marginDelta / r.windowMin : 0) * a.mins.remaining * 0.25 +
         (a.pre && a.pre.spread != null ? -a.pre.spread : 0) * (a.mins.remaining / 40) * 0.75;
-      return '<tr><td>' + label + '</td><td>' + fmt(r.pace) + '</td><td>' + r.pts + '</td><td>' + sgn(r.marginDelta) +
-        '</td><td>' + fmt(projT) + '</td><td>' + sgn(projM) + '</td></tr>';
+      return { projT, projM,
+        eTpre: a.pre && a.pre.total != null ? projT - a.pre.total : null,
+        eTlive: a.live && !a.staleTotal && a.live.total != null ? projT - a.live.total : null,
+        eSpre: a.pre && a.pre.spread != null ? projM + a.pre.spread : null,
+        eSlive: a.live && !a.staleSpread && a.live.spread != null ? projM + a.live.spread : null };
     };
-    return '<div class="lbl" style="margin-top:10px">Recent pace &amp; margin (play-by-play)</div>' +
-      '<table><tr><th>Window</th><th>Pace</th><th>Pts</th><th>Margin Δ</th><th>Proj total</th><th>Proj margin</th></tr>' +
-      row('Last 3 min', a.recent3) + row('Last 5 min', a.recent5) + '</table>' +
+    const block = (label, r) => {
+      if (!r) return '';
+      const c = calc(r);
+      return '<div class="lbl" style="margin-top:10px">' + label + ' · pace ' + fmt(r.pace) + ' · ' + r.pts + ' pts · margin Δ ' + sgn(r.marginDelta) + '</div>' +
+        '<div class="tiles">' +
+        tile('Proj total', fmt(c.projT)) + tile('Vs pregame', sgn(c.eTpre), c.eTpre) + tile('Vs live line', sgn(c.eTlive), c.eTlive) +
+        tile('Proj margin', sgn(c.projM)) + tile('Spread vs pre', sgn(c.eSpre), c.eSpre) + tile('Spread vs live', sgn(c.eSlive), c.eSlive) +
+        '</div>';
+    };
+    return block('Last 3 min', a.recent3) + block('Last 5 min', a.recent5) +
       '<div class="meta">3 minutes is only ~5 possessions — it swings; the 5-minute window is steadier.</div>';
   }
   function boxHtml(g, a) {
