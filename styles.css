@@ -34,3 +34,4 @@ details{margin-top:8px}
 summary{cursor:pointer;color:var(--accent);font-size:13px}
 footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px;max-width:900px}
 .section{grid-column:1/-1;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 -4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.tile{background:#1c1f26;border:1px solid #262b36;border-radius:10px;padding:8px;text-align:center}.tile-lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.tile-val{font-size:17px;font-weight:700;margin-top:2px}

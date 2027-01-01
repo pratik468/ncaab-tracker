@@ -260,7 +260,7 @@ if (typeof document !== 'undefined') {
       let starDirty = false;
       for (const g of games) if (g.completed && stars.has(g.id)) { stars.delete(g.id); starDirty = true; }
       if (starDirty) store.set('trackerStars', [...stars]);
-      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v3 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
+      $('status').textContent = games.length + ' games · live lines ' + games.filter(g=>g.state==='in'&&summaries[g.id]&&summaries[g.id].live).length + '/' + games.filter(g=>g.state==='in').length + ' · v4 · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) +
         (isToday() && !paused ? ' · auto-refresh 5s' : '');
       render();
     } catch (e) {
@@ -310,6 +310,10 @@ if (typeof document !== 'undefined') {
   }
   const maxEdge = a => Math.max(...[a.edgeTotalPre, a.edgeTotalLive, a.edgeSpreadPre, a.edgeSpreadLive].filter(v => v != null).map(Math.abs), 0);
 
+  function tile(label, value, edge) {
+    const cls = edge == null ? '' : edge >= 0 ? ' pos' : ' neg';
+    return '<div class="tile"><div class="tile-lbl">' + label + '</div><div class="tile-val' + cls + '">' + value + '</div></div>';
+  }
   function edgeCell(v) {
     if (v == null) return '<td>—</td>';
     return '<td class="' + (v >= 0 ? 'pos' : 'neg') + '">' + sgn(v) + '</td>';
@@ -372,9 +376,10 @@ if (typeof document !== 'undefined') {
           : '<div class="lines muted">No live line posted.</div>') +
         (a.staleTotal || a.staleSpread ? '<div class="meta stale">Live ' + (a.staleTotal ? 'total' : 'spread') +
           ' looks frozen on the pregame number — vs-live comparison hidden until it moves.</div>' : '') +
-        '<table><tr><th></th><th>Projection</th><th>Vs pregame</th><th>Vs live</th></tr>' +
-        '<tr><td>Total</td><td>' + fmt(a.projTotal) + '</td>' + edgeCell(a.edgeTotalPre) + edgeCell(a.edgeTotalLive) + '</tr>' +
-        '<tr><td>Margin (home)</td><td>' + sgn(a.projMargin) + '</td>' + edgeCell(a.edgeSpreadPre) + edgeCell(a.edgeSpreadLive) + '</tr></table>' +
+        '<div class="tiles">' +
+        tile('Projected total', fmt(a.projTotal)) + tile('Vs pregame', sgn(a.edgeTotalPre), a.edgeTotalPre) + tile('Vs live line', sgn(a.edgeTotalLive), a.edgeTotalLive) +
+        tile('Projected margin', sgn(a.projMargin)) + tile('Spread vs pre', sgn(a.edgeSpreadPre), a.edgeSpreadPre) + tile('Spread vs live', sgn(a.edgeSpreadLive), a.edgeSpreadLive) +
+        '</div>' +
         '<div class="meta">Live pace <b>' + fmt(a.pace) + '</b> (league ~' + LEAGUE_PACE + ') · ' +
         fmt(a.mins.elapsed) + ' min played, ' + fmt(a.mins.remaining) + ' left' +
         (ptsPerMin != null ? '<br>Scoring ' + fmt(a.mins.elapsed > 0 ? a.curTotal / a.mins.elapsed : 0, 2) + ' pts/min; needs ' + fmt(ptsPerMin, 2) + ' pts/min to clear ' + fmt(targetTotal) : '') +
