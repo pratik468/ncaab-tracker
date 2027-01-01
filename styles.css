@@ -35,3 +35,9 @@ summary{cursor:pointer;color:var(--accent);font-size:13px}
 footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px;max-width:900px}
 .section{grid-column:1/-1;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 -4px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.tile{background:#1c1f26;border:1px solid #262b36;border-radius:10px;padding:8px;text-align:center}.tile-lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.tile-val{font-size:17px;font-weight:700;margin-top:2px}
+.tile.flash-under{border-color:#39ff14;animation:flashUnder 1s ease-in-out infinite alternate}
+.tile.flash-under .tile-val{color:#39ff14;text-shadow:0 0 8px #39ff14}
+.tile.flash-over{border-color:#ff2d95;animation:flashOver 1s ease-in-out infinite alternate}
+.tile.flash-over .tile-val{color:#ff2d95;text-shadow:0 0 8px #ff2d95}
+@keyframes flashUnder{from{box-shadow:0 0 2px #39ff14;background:#1c1f26}to{box-shadow:0 0 16px #39ff14;background:rgba(57,255,20,.14)}}
+@keyframes flashOver{from{box-shadow:0 0 2px #ff2d95;background:#1c1f26}to{box-shadow:0 0 16px #ff2d95;background:rgba(255,45,149,.14)}}
