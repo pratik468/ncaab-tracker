@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live College Basketball Pace Tracker</title>
+<meta name="description" content="Live pace, projected total and margin vs pregame and live lines for NCAA men's Division I basketball.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🏀 Live College Basketball Pace Tracker</h1>
+  <p class="sub">Live pace, projected total &amp; margin vs pregame and live DraftKings lines (via ESPN). Star games to pin them on top.</p>
+  <div class="controls">
+    <button id="prevDay" title="Previous day">◀</button>
+    <button id="todayBtn">Today</button>
+    <button id="nextDay" title="Next day">▶</button>
+    <span id="dateLabel" class="date-label"></span>
+    <input id="search" type="search" placeholder="Search team…" size="16">
+    <label class="chk"><input type="checkbox" id="liveOnly"> Live only</label>
+    <label class="chk"><input type="checkbox" id="bigEdges"> Big edges (4+)</label>
+    <button id="pauseBtn">⏸ Pause refresh</button>
+  </div>
+  <div id="status" class="status">Loading…</div>
+</header>
+<main id="grid" class="grid"></main>
+<footer>
+  <p>Method: possessions = FGA + 0.44×FTA − offensive rebounds + turnovers; pace per 40 minutes.
+  Projected total blends live pace/scoring rate toward the pregame line early; projected margin banks the current
+  margin, prorates the pregame spread's implied margin over the minutes left, and adds a heavily regressed share of
+  how far the margin is running ahead of/behind expectation. Recent pace/margin use ESPN play-by-play for the last
+  3 and 5 game-minutes. A live line frozen exactly on the pregame number while the other market has moved 4+ and the
+  projection is 7+ away (10+ minutes played) is flagged “stale?” and its vs-live comparison hidden until it moves.</p>
+  <p>Lines are DraftKings via ESPN's feed, cache-busted on every refresh. Analysis only — verify at your own book.
+  Bet responsibly, only what you can afford to lose.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
